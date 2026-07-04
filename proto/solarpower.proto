@@ -1,0 +1,446 @@
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+
+package solarpower;
+
+service solarpowerResponse {
+    rpc BuscaTodos (GetPermission) returns (AllDataResponse);
+    rpc BuscaPrazo (Period) returns (DetailDataResponse);
+    rpc CadastraOrdem (Order) returns (google.protobuf.Empty);
+    rpc BuscarViagem (Period) returns (AllTripsResponse);
+    rpc BuscarViagensIniciadas (GetPermission) returns (AllTripsResponse);
+    rpc BuscarViagensAtrasos (Period) returns (DelayResponse);
+    rpc CadastrarViagem (CadastroViagem) returns (DefaultResponse);
+    rpc EditarEntregas (EntregasEdit) returns (DefaultResponse);
+    rpc EditarEntregasCadastradas (EntregasEdit) returns (DefaultResponse);
+    rpc EditarViagem (ViagemEdit) returns (DefaultResponse);
+    rpc SmPendente (GetPermission) returns (SmPendenteResponse);
+    rpc BuscarAlertas (PeriodAlert) returns (AlertaResponse);
+    rpc BuscarPlacas (GetPermission) returns (PlacasCadastroResponse);
+    rpc CadastrarHorario (HorarioRequest) returns (DefaultResponse);
+    rpc BuscarHorarios (GetPermission) returns (SelectHorarioResponse);
+    rpc RetornaEntregas (Period) returns (RetornaEntregasResponse);
+    rpc CancelaSmPendente (Id) returns (google.protobuf.Empty);
+}
+
+message AllDataResponse {
+    repeated AllData data = 1;
+}
+
+message Id {
+    int32 id_cliente = 1;
+    int32 id_empresa = 2;
+    int32 id = 3;
+}
+
+message RetornaEntregasResponse {
+    repeated EntregasStruct data = 1;
+}
+message AllTripsResponse {
+    repeated AllTrips data = 1;
+}
+
+message DelayResponse {
+    repeated DelayTrips data = 1;
+}
+
+message DetailDataResponse {
+    repeated DetailData data = 1;
+}
+
+message PlacasCadastroResponse {
+    repeated PlacasCadastro data = 1;
+}
+
+// message NoConfrmResponse {
+//     repeated NoConfrm data = 1;
+// }
+
+message AlertaResponse {
+    repeated Alerta data = 1;
+}
+
+message HorarioResponse {
+    repeated Horario data = 1;
+}
+
+message SelectHorarioResponse {
+    repeated SelectHorario data = 1;
+}
+
+message DefaultResponse {
+    string response = 1;
+}
+
+message HorarioRequest {
+    int32 id_cliente = 1;
+    int32 id_empresa = 2;
+    repeated Horario data = 3;
+}
+
+message getPermissionResponse {
+    bool permission = 1;
+}
+
+message GetPermission {
+    int32 id_cliente = 1;
+    int32 id_empresa = 2;
+}
+
+message AllData {
+    string placa = 1;
+    string referencia = 2;
+    int64 data_posicao = 3;
+    string latitude = 4;
+    string longitude = 5;
+    int64 id_equipamento = 6;
+    TipoVeiculo tipo_veiculo = 7;
+    int64 odometro = 8;
+    
+    enum TipoVeiculo {
+        LEVE = 0;
+        PESADO = 1;
+        VILOG = 2;
+    }
+}
+
+message PlacasCadastro {
+    string placa = 1;
+    int64 id_equipamento = 2;
+}
+
+message Period {
+    int32 id_cliente = 1;
+    int32 id_empresa = 2;
+    int64 data_inicio = 3;
+    int64 data_fim = 4;
+}
+
+message EntregasEdit {
+    int32 id_cliente = 1;
+    int32 id_empresa = 2;
+    int32 id_viagem = 3;
+    repeated EntregasStruct entregas = 4;
+
+}
+
+message EntregasStruct {
+    string nf = 1;
+    int32 status = 2;
+    int64 data_entrega = 3;
+    string endereco = 4;
+    string id_filial = 5;
+    int32 n_serie = 6;
+    int64 data_prevista = 7;
+    string nome_rota = 8;
+}
+
+message EditarEntregas {
+    string nf = 1;
+    int32 status = 2;
+}
+
+message ViagemEdit {
+    int32 id_cliente = 1;
+    int32 id_empresa = 2;
+    repeated EditarViagemStruct viagens = 3;
+}
+
+message EditarViagemStruct {
+    int32 id_viagem = 1;
+    string placa = 2;
+    int64 inicio_viagem = 3;
+    int64 fim_viagem = 4;
+    int64 inicio_previsto = 5;
+    int64 fim_previsto = 6;
+    int64 id_equipamento = 7;
+}
+
+message SmPendenteResponse {
+    repeated SmPendente data = 1;
+}
+
+message SmPendente {
+    int32 id_pendente = 1;
+    string dados = 2;
+    int64 cadastro = 3;
+}
+
+message PeriodAlert {
+    int32 id_cliente = 1;
+    int32 id_empresa = 2;
+    int64 data_inicio = 3;
+    int64 data_fim = 4;
+    string placa = 5;
+}
+
+message DetailData {
+    string referencia = 1;
+    int64 data_posicao = 2;
+    string latitude = 3;
+    string longitude = 4;
+    TipoVeiculo tipo_veiculo = 5;
+
+    enum TipoVeiculo {
+        LEVE = 0;
+        PESADO = 1;
+        VILOG = 2;
+    }
+}
+
+message Alerta {
+    int64 id_veiculo = 1;
+    string tipo_alerta = 2;
+    int32 id_alerta = 3;
+    int64 cadastro = 4;
+    string placa = 5;
+    TipoVeiculo tipo_veiculo = 6;
+    int64 data_posicao = 7;
+
+    enum TipoVeiculo {
+        LEVE = 0;
+        PESADO = 1;
+    }
+}
+
+message SelectHorario {
+    int32 id_veiculo = 1;
+    string placa = 2;
+    TipoVeiculo tipo_veiculo = 3;
+    DatasHorario datas_horario = 4;
+
+    enum TipoVeiculo {
+        LEVE = 0;
+        PESADO = 1;
+    }
+}
+
+message DatasHorario {
+    int64 domingo_inicio = 1;
+    int64 domingo_fim = 2;
+    int64 segunda_inicio = 3;
+    int64 segunda_fim = 4;
+    int64 terca_inicio = 5;
+    int64 terca_fim = 6;
+    int64 quarta_inicio = 7;
+    int64 quarta_fim = 8;
+    int64 quinta_inicio = 9;
+    int64 quinta_fim = 10;
+    int64 sexta_inicio = 11;
+    int64 sexta_fim = 12;
+    int64 sabado_inicio = 13;
+    int64 sabado_fim = 14;
+}
+
+message AllTrips {
+    string placa = 1;
+    string entregas = 2;
+    int32 inicio_viagem = 3;
+    int32 fim_viagem = 4;
+    int32 inicio_previsto = 5;
+    int32 fim_previsto = 6;
+    int64 id_equipamento = 7;
+    int64 cadastro = 8;
+    Status status = 9;
+    string proxima_entrega = 10;
+    int32 id = 11;
+    string nome_rota = 12;
+
+    enum Status {
+        AGUARDANDO_INICIO = 0;
+        EM_ANDAMENTO = 1;
+        FINALIZADA = 2;
+    }
+}
+
+message DelayTrips {
+    string placa = 1;
+    string entregas = 2;
+    int32 inicio_viagem = 3;
+    int32 fim_viagem = 4;
+    int32 inicio_previsto = 5;
+    int32 fim_previsto = 6;
+    int64 id_equipamento = 7;
+    int64 cadastro = 8;
+    Status status = 9;
+    int32 total_atraso = 10;
+    string viagens_atrasadas = 11;
+    int32 id = 12;
+
+    enum Status {
+        AGUARDANDO_INICIO = 0;
+        EM_ANDAMENTO = 1;
+        FINALIZADA = 2;
+    }
+}
+
+/// Cadastro de Ordem de Serviço ///
+message Order {
+    int32 id_cliente = 1;
+    int32 id_empresa = 2;
+    Instalador instalador = 3;
+    Ajudante ajudante = 4;
+    Veiculo veiculo = 5;
+    Origem origem = 6;
+    Destino destino = 7;
+    Previsao previsao = 8;
+}
+
+message CadastroViagem {
+    int32 id_cliente = 1;
+    int32 id_empresa = 2;
+    repeated CadastroViagemStruct data = 3;
+}
+
+message CadastroViagemStruct {
+    string placa = 1;
+    repeated EntregasViagem entregas = 2;
+    int64 id_equipamento = 3;
+    string origem_endereco = 4;
+    int64 inicio_previsto = 5;
+    int64 fim_previsto = 6;
+    string motorista_cpf = 7;
+    int64 data_carregamento = 8;
+    float valor_carga = 9;
+    string tipo_carga = 10;
+    bool sm_pendente = 11;
+    int32 id_pendente = 12;
+    string nome_motorista = 13;
+    int32 id_rota = 14;
+    int32 id_cliente_sm = 15;
+}
+
+message EntregasViagem {
+    string nf = 1;
+    string endereco = 2;
+    string id_filial = 3;
+    int32 n_serie = 4;
+    int64 data_prevista = 5;
+}
+
+message Motorista {
+    string cpf = 1;
+    string nome = 2;    
+}
+
+message VeiculoCavalo {
+    string cavalo = 1;
+    string carreta = 2;
+}
+
+// message Entregas {
+//     repeated Entrega data = 1;
+// }
+
+message Entrega {
+    string endereco = 1;
+    string data_entrega = 2;
+    string nome = 3;
+    int32 nf = 4;
+}
+
+message Instalador {
+    string cpf = 1;
+    string nome = 2;
+    string nome_utilizado_interno = 3;
+    string regiao = 4;
+}
+
+message Ajudante {
+    string cpf = 1;
+    string nome = 2;
+    string nome_utilizado_interno = 3;
+}
+
+message Veiculo {
+    string placa = 1;
+    string modelo = 2;
+}
+
+message Origem {
+    string nome = 1;
+    string endereco = 2;
+    // float latitude = 3;
+    // float longitude = 4;
+    // string cidade = 3;
+    // string estado = 4;
+    // string cep = 5;
+    // string telefone = 6;
+    // string email = 7;
+}
+
+message Destino {
+    string nome = 1;
+    string endereco = 2;
+    string regiao_ou_filial = 3;
+    // float latitude = 4;
+    // float longitude = 5;
+    // string cidade = 3;
+    // string estado = 4;
+    // string cep = 5;
+    // string telefone = 6;
+    // string email = 7;
+}
+
+message Previsao {
+    int64 inicio = 1;
+    int64 fim = 2;
+}
+////---------------------------////
+
+/// Cadastro dos Horários ///
+message Horario {
+    string placa = 1;
+    TipoVeiculo tipo_veiculo = 2;
+    Domingo domingo = 3;
+    Segunda segunda = 4;
+    Terca terca = 5;
+    Quarta quarta = 6;
+    Quinta quinta = 7;
+    Sexta sexta = 8;
+    Sabado sabado = 9;
+    int32 id_veiculo = 10;
+
+    enum TipoVeiculo {
+        LEVE = 0;
+        PESADO = 1;
+    }
+}
+
+message Domingo {
+    int64 inicio = 1;
+    int64 fim = 2;
+}
+
+message Segunda {
+    int64 inicio = 1;
+    int64 fim = 2;
+}
+
+message Terca {
+    int64 inicio = 1;
+    int64 fim = 2;
+}
+
+message Quarta {
+    int64 inicio = 1;
+    int64 fim = 2;
+}
+
+message Quinta {
+    int64 inicio = 1;
+    int64 fim = 2;
+}
+
+message Sexta {
+    int64 inicio = 1;
+    int64 fim = 2;
+}
+
+message Sabado {
+    int64 inicio = 1;
+    int64 fim = 2;
+}
+
+/// ---------------------- ///

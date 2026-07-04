@@ -1,0 +1,46 @@
+[package]
+name = "api_solarpower"
+version = "0.1.0"
+edition = "2021"
+default-run = "solarpower-server"
+
+[dependencies]
+prost = "0.13.4"
+dotenv = "0.15.0"
+sqlx = { version = "0.8.3", features = ["runtime-tokio-rustls", "postgres", "chrono", "bigdecimal"]}
+tokio = { version = "1.43.0", features = ["full"]}
+tonic = "0.12.3"
+reqwest = { version = "0.12.12", features = ["json"] }
+serde_json = "1.0.137"
+rand = "0.8.5"
+chrono = "0.4.39"
+serde = { version = "1.0.217", features = ["derive"] }
+regex = "1.11.1"
+log = "0.4.26"
+indexmap = { version = "1.9.3", features = ["serde-1"] }
+redis = "0.29.1"
+base64 = "0.22.1"
+futures = "0.3.31"
+
+[build-dependencies]
+tonic-build = "0.12.3"
+
+[[bin]]
+name = "solarpower-server"
+path = "src/main.rs"
+
+[[bin]]
+name = "solarpower-alertas"
+path = "src/scripts/alertas.rs"
+
+[[bin]]
+name = "solarpower-macros"
+path = "src/scripts/macros.rs"
+
+[[bin]]
+name = "solarpower-viagem"
+path = "src/scripts/viagem.rs"
+
+[[bin]]
+name = "solarpower-webhook"
+path = "src/scripts/webhook.rs"

@@ -1,0 +1,122 @@
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+
+package permissions;
+
+// REQUESTS ---------------------------------------------
+
+message PermissionTokenRequest{
+    string token = 1;
+}
+
+message PermissionEmpresaClienteRequest{
+    string token = 1;
+    int32 cliente_id = 2;
+    int32 empresa_id = 3;
+}
+
+message PermissionEmpresaRequest{
+    string token = 1;
+    int32 empresa_id = 2;
+}
+
+message PermissionFullRequest {
+    string token = 1;
+    int32 cliente_id = 2;
+    int32 empresa_id = 3;
+    int32 aplicacao = 4;
+    int32 nivel = 5;
+}
+
+message PermissionRemoveRequest {
+    string token = 1;
+    int32 cliente_id = 2;
+    int32 empresa_id = 3;
+    int32 aplicacao = 4;
+}
+
+// REQUESTS DE USUÁRIOS ---------------------------------------------
+
+message CreateUserRequest {
+    string email = 1;
+    string first_name = 2;
+}
+
+message AtualizarUserRequest {
+    string token = 1;
+    string email = 2;
+    string first_name = 3;
+}
+
+message DeleteUserRequest {
+    string token = 1;
+}
+
+// RESPONSES DE USUÁRIOS ---------------------------------------------
+
+message User {
+    string id = 1;
+    string username = 2;
+    string firstName = 3;
+    string email = 4;
+    bool emailVerified = 5;
+}
+
+message UserListResponse {
+    repeated User users = 1;
+}
+
+message UserResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+// RESPONSES ---------------------------------------------
+
+message PermissionFullResponse {
+    int32 cliente_id = 1;
+    int32 empresa_id = 2;
+    int32 aplicacao = 3;
+    int32 nivel = 4;
+}
+
+message PermissionResponse {
+    bool permissao = 1;
+    string mensagem = 2;
+}
+
+message PermissionClienteUsuarioResponse {
+    int32 empresa_id = 1;
+    int32 cliente_id = 2;
+    string nome = 3;
+}
+
+message PermissionClienteListResponse {
+    repeated PermissionClienteUsuarioResponse clientes = 1;
+}
+
+message PermissionListResponse {
+    repeated PermissionFullResponse permissions = 1;
+}
+
+// SERVICES ---------------------------------------------
+
+service PermissionService {
+    rpc ChecarPermissao(PermissionFullRequest) returns (PermissionResponse);
+    rpc AdicionarPermissao(PermissionFullRequest) returns (PermissionResponse);
+    rpc RemoverPermissao(PermissionRemoveRequest) returns (PermissionResponse);
+    rpc ListarPermissoes(PermissionTokenRequest) returns (PermissionListResponse);
+    rpc ListarPermissoesEmpresa(PermissionEmpresaRequest) returns (PermissionListResponse);
+    rpc ListarPermissoesEmpresaCliente(PermissionEmpresaClienteRequest) returns (PermissionListResponse);
+    rpc ListarClientesPorUsuario(PermissionTokenRequest) returns (PermissionClienteListResponse);
+    rpc RemoverPermissoes(PermissionTokenRequest) returns (PermissionResponse);
+    rpc RemoverPermissoesEmpresa(PermissionEmpresaRequest) returns (PermissionResponse);
+    rpc RemoverPermissoesEmpresaCliente(PermissionEmpresaClienteRequest) returns (PermissionResponse);
+
+    // USUÁRIOS
+    rpc CriarUsuario(CreateUserRequest) returns (UserResponse);
+    rpc DeletarUsuario(DeleteUserRequest) returns (UserResponse);
+    rpc ListarUsuarios(google.protobuf.Empty) returns (UserListResponse);
+    rpc AtualizarUsuario(AtualizarUserRequest) returns (UserResponse);
+}
